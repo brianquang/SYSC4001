@@ -1,0 +1,2 @@
+policy,page_size,virtual_pages,frames,accesses,hits,page_faults,evictions,write_backs,hit_rate_percent,total_access_time_ns,average_access_time_ns
+CLOCK,64,8,3,7,2,5,2,0,28.57,25000700,3571528.57

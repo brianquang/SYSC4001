@@ -1,0 +1,7 @@
+access_id,operation,address,page,offset,result,frame,physical_address,evicted_page,write_back,access_time_ns
+1,R,0,0,0,PAGE_FAULT,0,0,,NO,5000100
+2,R,71,1,7,PAGE_FAULT,1,71,,NO,5000100
+3,R,142,2,14,PAGE_FAULT,2,142,,NO,5000100
+4,R,21,0,21,HIT,0,21,,NO,100
+5,R,220,3,28,PAGE_FAULT,1,92,1,NO,5000100
+6,R,99,1,35,PAGE_FAULT,2,163,2,NO,5000100

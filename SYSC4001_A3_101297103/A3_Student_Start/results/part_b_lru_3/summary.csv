@@ -1,0 +1,2 @@
+policy,page_size,virtual_pages,frames,accesses,hits,page_faults,evictions,write_backs,hit_rate_percent,total_access_time_ns,average_access_time_ns
+LRU,256,8,3,30,14,16,13,0,46.67,80003000,2666766.67

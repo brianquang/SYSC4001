@@ -1,0 +1,166 @@
+[
+  {
+    "name": "config_valid",
+    "executable": "vm_unit",
+    "output_option": "--output",
+    "args": [
+      "--mode",
+      "validate",
+      "--page-size",
+      "256",
+      "--virtual-pages",
+      "16",
+      "--frames",
+      "4"
+    ],
+    "output_files": [
+      "results.csv"
+    ],
+    "hint": "Start here. A valid configuration should return OK."
+  },
+  {
+    "name": "config_invalid_page_size",
+    "executable": "vm_unit",
+    "output_option": "--output",
+    "args": [
+      "--mode",
+      "validate",
+      "--page-size",
+      "96",
+      "--virtual-pages",
+      "16",
+      "--frames",
+      "4"
+    ],
+    "output_files": [
+      "results.csv"
+    ],
+    "hint": "Page size must be a nonzero power of two."
+  },
+  {
+    "name": "translate_basic",
+    "executable": "vm_unit",
+    "output_option": "--output",
+    "args": [
+      "--mode",
+      "translate",
+      "--page-size",
+      "256",
+      "--virtual-pages",
+      "16",
+      "--frames",
+      "4",
+      "--address",
+      "513"
+    ],
+    "output_files": [
+      "results.csv"
+    ],
+    "hint": "Use integer division for the page and remainder for the offset."
+  },
+  {
+    "name": "translate_last_byte",
+    "executable": "vm_unit",
+    "output_option": "--output",
+    "args": [
+      "--mode",
+      "translate",
+      "--page-size",
+      "1024",
+      "--virtual-pages",
+      "7",
+      "--frames",
+      "3",
+      "--address",
+      "7167"
+    ],
+    "output_files": [
+      "results.csv"
+    ],
+    "hint": "The final valid address is one byte below the address-space size."
+  },
+  {
+    "name": "fifo_basic",
+    "executable": "vm_simulator",
+    "args": [
+      "-i",
+      "{TEST_DIR}/traces/fifo_basic.csv",
+      "-a",
+      "fifo",
+      "-p",
+      "64",
+      "-v",
+      "8",
+      "-f",
+      "2"
+    ],
+    "output_files": [
+      "events.csv",
+      "summary.csv"
+    ],
+    "hint": "FIFO replaces the page loaded earliest; a hit does not change FIFO order."
+  },
+  {
+    "name": "dirty_writeback",
+    "executable": "vm_simulator",
+    "args": [
+      "-i",
+      "{TEST_DIR}/traces/dirty_writeback.csv",
+      "-a",
+      "fifo",
+      "-p",
+      "64",
+      "-v",
+      "8",
+      "-f",
+      "2"
+    ],
+    "output_files": [
+      "events.csv",
+      "summary.csv"
+    ],
+    "hint": "A dirty page is written back only when it is evicted, not when the simulation ends."
+  },
+  {
+    "name": "lru_basic",
+    "executable": "vm_simulator",
+    "args": [
+      "-i",
+      "{TEST_DIR}/traces/lru_basic.csv",
+      "-a",
+      "lru",
+      "-p",
+      "64",
+      "-v",
+      "8",
+      "-f",
+      "3"
+    ],
+    "output_files": [
+      "events.csv",
+      "summary.csv"
+    ],
+    "hint": "LRU updates recency on both hits and page faults."
+  },
+  {
+    "name": "clock_basic",
+    "executable": "vm_simulator",
+    "args": [
+      "-i",
+      "{TEST_DIR}/traces/clock_basic.csv",
+      "-a",
+      "clock",
+      "-p",
+      "64",
+      "-v",
+      "8",
+      "-f",
+      "3"
+    ],
+    "output_files": [
+      "events.csv",
+      "summary.csv"
+    ],
+    "hint": "On replacement, clear referenced pages while advancing the clock hand."
+  }
+]

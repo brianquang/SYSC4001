@@ -1,0 +1,2 @@
+policy,page_size,virtual_pages,frames,accesses,hits,page_faults,evictions,write_backs,hit_rate_percent,total_access_time_ns,average_access_time_ns
+FIFO,64,8,2,5,1,4,2,1,20.00,25000500,5000100.00
